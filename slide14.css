@@ -1,0 +1,752 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+
+    background: #07111f;
+    color: white;
+
+    font-family: 'Inter', sans-serif;
+}
+
+.slide {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 4vh 7vw;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(201,161,74,0.065),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #06101c,
+            #0a1727 55%,
+            #07111f
+        );
+}
+
+.slide::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px
+        );
+
+    background-size: 65px 65px;
+
+    mask-image:
+        radial-gradient(
+            ellipse at center,
+            black,
+            transparent 80%
+        );
+}
+
+.header {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tag {
+    padding: 8px 16px;
+
+    border:
+        1px solid rgba(201,161,74,0.45);
+
+    border-radius: 50px;
+
+    color: #d7b767;
+
+    background:
+        rgba(201,161,74,0.07);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.counter {
+    display: flex;
+
+    align-items: baseline;
+
+    gap: 5px;
+
+    color: #68778a;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+.counter strong {
+    color: white;
+
+    font-size: 18px;
+}
+
+.hero {
+    position: relative;
+    z-index: 5;
+
+    max-width: 900px;
+
+    margin: 20px auto 0;
+
+    text-align: center;
+
+    animation:
+        heroReveal .9s
+        cubic-bezier(.16,1,.3,1)
+        both;
+}
+
+.eyebrow {
+    margin-bottom: 8px;
+
+    color: #c9a14a;
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 5px;
+}
+
+.hero h1 {
+    font-family:
+        'Playfair Display',
+        serif;
+
+    font-size:
+        clamp(2.8rem, 4.7vw, 5rem);
+
+    line-height: .98;
+
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: #c9a14a;
+}
+
+.intro {
+    max-width: 600px;
+
+    margin: 12px auto 0;
+
+    color: #8291a3;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+.care-flow {
+    position: relative;
+    z-index: 6;
+
+    max-width: 920px;
+
+    margin: 20px auto 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    animation:
+        flowReveal .9s
+        .25s
+        cubic-bezier(.16,1,.3,1)
+        both;
+}
+
+.flow-line {
+    position: absolute;
+
+    left: 7%;
+    right: 7%;
+
+    top: 25px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(201,161,74,0.3),
+            transparent
+        );
+}
+
+.flow-step {
+    position: relative;
+    z-index: 2;
+
+    width: 170px;
+
+    padding: 0 8px;
+
+    text-align: center;
+}
+
+.flow-circle {
+    width: 50px;
+    height: 50px;
+
+    margin: 0 auto 8px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid rgba(201,161,74,0.35);
+
+    border-radius: 50%;
+
+    background:
+        #091627;
+
+    color: #c9a14a;
+
+    font-size: 8px;
+    font-weight: 800;
+
+    box-shadow:
+        0 0 25px rgba(201,161,74,0.06);
+
+    transition:
+        transform .4s ease,
+        background .4s ease;
+}
+
+.flow-step:hover .flow-circle {
+    transform: scale(1.12);
+
+    background:
+        #102238;
+}
+
+.flow-step h2 {
+    color: #d2d9e0;
+
+    font-family:
+        'Playfair Display',
+        serif;
+
+    font-size: 14px;
+}
+
+.flow-step p {
+    margin-top: 4px;
+
+    color: #657588;
+
+    font-size: 7px;
+
+    line-height: 1.4;
+}
+
+.flow-step.final h2 {
+    color: #c9a14a;
+}
+
+.flow-arrow {
+    position: relative;
+    z-index: 3;
+
+    color: #68788a;
+
+    font-size: 18px;
+}
+
+.lesson {
+    position: relative;
+    z-index: 7;
+
+    max-width: 900px;
+
+    height: 130px;
+
+    margin: 18px auto 0;
+
+    display: grid;
+
+    grid-template-columns: 210px 1fr;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(201,161,74,0.25);
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(201,161,74,0.045),
+            rgba(255,255,255,0.015)
+        );
+
+    box-shadow:
+        0 15px 50px rgba(0,0,0,0.15);
+
+    animation:
+        lessonReveal .9s
+        .55s
+        cubic-bezier(.16,1,.3,1)
+        both;
+}
+
+.lesson-image {
+    position: relative;
+
+    overflow: hidden;
+}
+
+.lesson-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    filter:
+        saturate(.55)
+        contrast(1.05);
+
+    transition:
+        transform .8s ease;
+}
+
+.lesson:hover .lesson-image img {
+    transform: scale(1.08);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(7,17,31,0.9)
+        );
+}
+
+.lesson-content {
+    position: relative;
+
+    padding: 17px 28px;
+}
+
+.lesson-content > span {
+    color: #c9a14a;
+
+    font-size: 7px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.quote-mark {
+    position: absolute;
+
+    right: 25px;
+    top: 3px;
+
+    color:
+        rgba(201,161,74,0.08);
+
+    font-family:
+        'Playfair Display',
+        serif;
+
+    font-size: 80px;
+
+    line-height: 1;
+}
+
+.lesson-content h2 {
+    position: relative;
+    z-index: 2;
+
+    max-width: 590px;
+
+    margin-top: 7px;
+
+    color: #d9e0e6;
+
+    font-family:
+        'Playfair Display',
+        serif;
+
+    font-size:
+        clamp(18px, 2vw, 24px);
+
+    line-height: 1.15;
+}
+
+.lesson-content h2 strong {
+    color: #c9a14a;
+}
+
+.closing {
+    position: relative;
+    z-index: 7;
+
+    max-width: 850px;
+
+    margin: 10px auto 0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    animation:
+        fadeUp .8s
+        .8s
+        both;
+}
+
+.closing-line {
+    width: 35px;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background:
+        #c9a14a;
+}
+
+.closing p {
+    color: #758598;
+
+    font-size: 8px;
+
+    line-height: 1.45;
+}
+
+.speaker-note {
+    position: relative;
+
+    z-index: 7;
+
+    max-width: 1000px;
+
+    margin: 8px auto 0;
+
+    display: flex;
+
+    gap: 15px;
+
+    padding: 8px 14px;
+
+    border-left:
+        2px solid rgba(201,161,74,0.35);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(201,161,74,0.035),
+            transparent
+        );
+}
+
+.note-title {
+    flex-shrink: 0;
+
+    color: #c9a14a;
+
+    font-size: 7px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.speaker-note p {
+    color: #748396;
+
+    font-size: 8.5px;
+
+    line-height: 1.4;
+}
+
+.navigation {
+    position: relative;
+
+    z-index: 10;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 8px;
+}
+
+.nav-button {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #8b99aa;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    transition:
+        color .3s ease,
+        transform .3s ease;
+}
+
+.nav-button span {
+    color: #c9a14a;
+
+    font-size: 18px;
+}
+
+.nav-button:hover {
+    color: white;
+}
+
+.nav-button:first-child:hover {
+    transform: translateX(-4px);
+}
+
+.nav-button:last-child:hover {
+    transform: translateX(4px);
+}
+
+.progress {
+    width: 120px;
+    height: 2px;
+
+    background:
+        rgba(255,255,255,0.08);
+}
+
+.progress div {
+    width: 93.33%;
+
+    height: 100%;
+
+    background: #c9a14a;
+}
+
+.glow {
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    pointer-events: none;
+}
+
+.glow-one {
+    width: 300px;
+    height: 300px;
+
+    left: -170px;
+    top: -100px;
+
+    background:
+        rgba(40,85,150,0.1);
+
+    animation:
+        glowMove 9s
+        ease-in-out
+        infinite;
+}
+
+.glow-two {
+    width: 350px;
+    height: 350px;
+
+    right: -160px;
+    bottom: -180px;
+
+    background:
+        rgba(201,161,74,0.08);
+
+    animation:
+        glowMove 11s
+        ease-in-out
+        infinite reverse;
+}
+
+@keyframes heroReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flowReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lessonReveal {
+
+    from {
+        opacity: 0;
+        transform: scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glowMove {
+
+    0%, 100% {
+        transform: translate(0,0);
+    }
+
+    50% {
+        transform: translate(40px,30px);
+    }
+}
+
+@media (max-width: 950px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    .slide {
+        padding:
+            35px 6vw 55px;
+    }
+
+    .care-flow {
+        flex-wrap: wrap;
+    }
+
+    .flow-line {
+        display: none;
+    }
+
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+
+    .lesson {
+        grid-template-columns: 170px 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .care-flow {
+        gap: 10px;
+    }
+
+    .flow-step {
+        width: 130px;
+    }
+
+    .flow-arrow {
+        display: none;
+    }
+
+    .lesson {
+        height: auto;
+
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-image {
+        height: 120px;
+    }
+
+    .lesson-content {
+        padding: 18px;
+    }
+
+    .speaker-note {
+        flex-direction: column;
+    }
+
+    .progress {
+        width: 70px;
+    }
+}
